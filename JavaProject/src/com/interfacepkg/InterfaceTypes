@@ -1,0 +1,88 @@
+interfaces are of three typess
+
+1. Normal interface -- in has 2 or more normal methods
+ex -- interface Abc{
+            public void show();
+            public void age();
+            }
+
+ 2. Functional Interface/SAM (single abstract method) -- it has only a single abstarct method
+ -- we can also use an Annotation as @FunctionalInterface
+ -- we can use lambda expressions only in functionalInterface
+ ex --- interface Abc{
+        public void show();
+
+        }
+
+  3. Marker Interface -- it does not have any methods in the interface it is mostly used to give permissions to some methods
+it involves serialization and deserialization
+  ex -- interface Abc{
+
+
+        }
+
+
+-----
+
+1.   BufferedReader is input reader it can read values from the user
+        it can take input from any where from a file, keypad, image , database connect etc..
+        it can also take from the inputStreamer also...
+        while using the bufferedReader we open the file or network or database connection
+
+
+2. InputStreamer is also a input reader which can read the values
+ example FinallySample class refer..
+-- normally we have a finally block also for a try catch block so there we close the files,
+        or database connection etc which we open in the try block for bufferedReader like I mentioned above
+
+Threadss ---
+-- when we want to execute to task or methods or functions at a time we use a concept called threads..
+-- so if we create a class called A and Class B to perform the excetion of the methods at the same time we shou
+  should extend with Thread     -- see class ThreadSample in multiThreading pacakge
+  we use run method and to start that run method we call by using the start()
+
+ -- we also have a concept of threads priority
+ so which thread u want to run first or something like that
+
+ we can set the Priority to the threads like minPriority, maxPriority, NormPriority
+
+------------------------------
+
+As multiple inhertance is not supported by java
+for exapmle if we want to extends 2 thread class or a normal Class C and Thread to class A it does not work
+
+soo
+we can use the Interface "Runnable" which also have a run method to run the classes or thread let see in
+class RunnableSample
+
+---------
+
+-- if we call one single method from a class using  2 threads at a time it is not possible to get a perfect output
+-- We can use a single thread to call the method if we use 2 threads to call the single method it is called
+"Race condition"
+-- so make the method to be used my only single thread we make method as synchronized
+
+==  public void synchronized increment()
+
+
+----- types of states in the Threadss
+                                              stop()
+                                 --------------------------------------------->
+                                |                                             |
+          start()               |      run()                         stop()   |
+New   -----  -------------> Runnable  --------> Running ---------> --------->Dead
+                          |                        sleep()       |
+                          | notify()                 or wait()   |
+                          <--- Waiting <--------------------------|
+
+
+
+
+Collections --------------->
+
+in collection we have method called sort which is used to sort the elements in some particular order
+
+--> so if we want to sort the elements using some particular logic then we can use "Comparator"
+
+for example see the SampleSort class in collectionpkg
+

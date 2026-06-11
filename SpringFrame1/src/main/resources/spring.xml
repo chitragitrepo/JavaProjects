@@ -1,0 +1,61 @@
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+    <!--bean id="alien" class="com.doremon.Alien" scope="prototype">
+
+    </bean-->
+    <bean id="alien" class="com.doremon.Alien" autowire="byType">
+<!-- autowiring can be done by using the byName and byType
+                so byName it refer using the object name or variable name like "com"
+                so byType it refer using the Class or interface name like Laptop or Computer here com belongs to Computer interface
+                  but Laptop implements Computer so we can also use byType
+                  here we have both Laptop and Desktop implementing the Computer interface so  we can mention something like primary-->
+
+        <property name="age" value="21">
+<!-- we can create inner bean like this alien class want objects only from the Laptop class and no other then we can we the bean tag
+in the property reference so by removing ref we can directly give the bean tag in property tag-->
+        </property>
+        <property name="com">
+            <bean id="com1" class="com.doremon.Laptop" primary="true">
+
+            </bean>
+        </property>
+
+<!--        <property name="com" ref="com1">-->
+<!--        </property>-->
+<!-- autowrining works only when don't mention the </property> of that reference -->
+<!--        <constructor-arg type="com.doremon.Laptop" ref="laptop"/> &lt;!&ndash; for object &ndash;&gt;-->
+<!--        <constructor-arg type="int" value="21"/> &lt;!&ndash; constructor injection giving value to the variable by using constructor (public Alien(int age) from class Alien&ndash;&gt;-->
+
+<!--        <constructor-arg index="1" ref="laptop"/>-->
+<!--        <constructor-arg index="0" value="21"/> &lt;!&ndash; if we have more number of int or float datatypes we can also give index value so that it goes by that index values&ndash;&gt;-->
+
+        <!-- so we can also use name but using index will be more appropriate-->
+<!--        <constructor-arg name="lapi" ref="laptop"/>&lt;!&ndash; so to use this we donot mention them in sequesce we need to add @ConstructorProperties in the class&ndash;&gt;-->
+<!--        <constructor-arg name="age" value="21"/>-->
+
+        <!--property name="age" value="21"></property-->
+
+        <!-- and here it primitive type variable this is called setter injection where the value are set in the xml file-->
+
+        <!-- we are creating a reference for the reference variable type or object-->
+
+        <!--property name="lapi" ref="laptop">
+        </property-->
+
+        <!-- so here we are giving the reference of the bean ie the object creation of laptop class-->
+
+    </bean>
+    <bean id="com1" class="com.doremon.Laptop" primary="true">
+
+    </bean>
+    <bean id="com2" class="com.doremon.Desktop" lazy-init="true">
+        <!-- lazy init this will only create when that or if we dont want load the Desktop or any object by default
+          then we can give this lazy init as true so the object will not be loading or created so this object is only created when uh call it for the first time
+          to see the difference remove the lazy init and run and keep the lazy init and run -->
+
+    </bean>
+
+</beans>

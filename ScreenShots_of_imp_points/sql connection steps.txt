@@ -1,0 +1,18 @@
+JDBC --> java database connection
+
+
+for conneting to the database we nee to follow the below steps: ----
+
+1. import the packages (java packages)
+
+2. Load the Driver
+
+3. Register Driver
+
+4. Create Connection
+
+5. Create Statement
+
+6. Execute Statement
+
+7. Close the connection
